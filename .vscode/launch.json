@@ -1,0 +1,74 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1. Train models",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.train",
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "2. Evaluate models",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.evaluate",
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "3. Run benchmark",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "serving.benchmark",
+            "args": ["--requests", "300"],
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "4. Run tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["-q"],
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "5. Start API server",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": ["serving.app:app", "--host", "0.0.0.0", "--port", "8000"],
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "6. Batch predictions",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "serving.app",
+            "args": [
+                "--input",
+                "data/creditcard.csv",
+                "--output",
+                "data/predictions.csv"
+            ],
+            "cwd": "${workspaceFolder}",
+            "python": "${command:python.interpreterPath}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
